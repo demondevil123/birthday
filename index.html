@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise for Kriti</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+            transition: background 1.5s ease;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(145deg, #ff6b6b 0%, #c04848 100%);
+            margin: 0 auto 2rem;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+            cursor: pointer;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+        
+        .envelope:before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.2);
+            top: -100px;
+            left: 0;
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        
+        .envelope:hover:before {
+            top: 150px;
+        }
+        
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(145deg, #ff758c 0%, #ff7eb3 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 0.8s ease;
+            z-index: 2;
+        }
+        
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        
+        .envelope-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 180px;
+            background: white;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 0.5s;
+            border-radius: 0 0 10px 10px;
+            color: #333;
+        }
+        
+        .envelope.open .envelope-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .emoji {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            opacity: 0.8;
+            z-index: 1;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+            transition: all 0.5s ease;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ff6b6b;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+        }
+        
+        h1:hover {
+            color: #fff;
+            text-shadow: 0 0 20px #ff6b6b;
+        }
+        
+        .message {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 107, 107, 0.2), 0 0 60px rgba(255, 107, 107, 0.1);
+            margin-top: 2rem;
+            opacity: 0;
+            transform: translateY(20px) scale(0.9);
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .message.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        .quote {
+            font-style: italic;
+            margin: 1.5rem 0;
+            color: #ccc;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+        
+        .quote:hover {
+            color: #ff6b6b;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            text-align: right;
+            margin-top: 1.5rem;
+            color: #ff6b6b;
+            transition: all 0.3s ease;
+        }
+        
+        .signature:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #ff6b6b;
+        }
+        
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+            cursor: pointer;
+            z-index: 100;
+            border: 1px solid rgba(255, 107, 107, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .music-control:hover {
+            background: rgba(255, 107, 107, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .music-control i {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f0f;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .sparkle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background-color: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(1px);
+            animation: sparkle 2s ease-out forwards;
+        }
+        
+        @keyframes sparkle {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(var(--tx), var(--ty)) scale(1.5);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        .ribbon {
+            position: fixed;
+            width: 80px;
+            height: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa5a5, #ffd166);
+            opacity: 0;
+            pointer-events: none;
+            transform: rotate(45deg);
+            filter: drop-shadow(0 0 5px rgba(255, 107, 107, 0.5));
+            z-index: 999;
+            animation: floatRibbon 15s linear infinite;
+        }
+        
+        .paper-piece {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 4px;
+            opacity: 0;
+            pointer-events: none;
+            transform: rotate(15deg);
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+            z-index: 999;
+            animation: floatPaper 12s linear infinite;
+        }
+        
+        @keyframes floatRibbon {
+            0% {
+                transform: translate(-100px, 100vh) rotate(45deg);
+                opacity: 0.8;
+            }
+            25% {
+                transform: translate(25vw, 75vh) rotate(90deg);
+                opacity: 0.9;
+            }
+            50% {
+                transform: translate(50vw, 25vh) rotate(135deg);
+                opacity: 0.7;
+            }
+            75% {
+                transform: translate(75vw, 50vh) rotate(180deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(100vw, -100px) rotate(225deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes floatPaper {
+            0% {
+                transform: translate(100vw, -100px) rotate(-15deg);
+                opacity: 0.7;
+            }
+            25% {
+                transform: translate(75vw, 25vh) rotate(-45deg);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translate(50vw, 75vh) rotate(-75deg);
+                opacity: 0.9;
+            }
+            75% {
+                transform: translate(25vw, 50vh) rotate(-105deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translate(-100px, 100vh) rotate(-135deg);
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .envelope {
+                width: 250px;
+                height: 170px;
+            }
+            .envelope:before {
+                width: 250px;
+                height: 170px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>For My Dear Friend Kriti</h1>
+
+        <div class="envelope" id="envelope">
+            <div class="envelope-flap"></div>
+            <div class="emoji"></div>
+            <div class="envelope-content">
+                <p>Happy Birthday Kriti</p>
+            </div>
+        </div>
+
+        <div class="message" id="message">
+            <p>Dear Kriti,</p>
+            <p>You are an amazing friend who brings so much joy and light into the lives of everyone around you!</p>
+
+            <div class="quote">
+                "The most beautiful discovery true friends make is that they can grow separately without growing apart."
+            </div>
+
+            <div class="quote">
+                "A real friend is one who walks in when the rest of the world walks out."
+            </div>
+
+            <p>Happy Birthday to you! May your day be filled with love, laughter, and unforgettable moments. Here's to many more years of friendship and happiness!</p>
+
+            <div class="signature">Your Friend</div>
+        </div>
+    </div>
+
+    <div class="music-control" id="musicControl">
+        <i class="fas fa-volume-up"></i>
+    </div>
+
+    <audio id="backgroundMusic" loop>
+        <source src="musix/Happy Birthday Song!!! - Happy Birthday (mp3cut.net).mp3"" type="audio/mpeg">
+    </audio>
+
+    <audio id="revealSound">
+        <source src="musix/Happy Birthday Song!!! - Happy Birthday (mp3cut.net).mp3 type="audio/mpeg">
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const envelope = document.getElementById('envelope');
+            const message = document.getElementById('message');
+            const musicControl = document.getElementById('musicControl');
+            const backgroundMusic = document.getElementById('backgroundMusic');
+            let musicPlaying = false;
+
+            // Open envelope and reveal message
+            envelope.addEventListener('click', function() {
+                this.classList.add('open');
+
+                setTimeout(function() {
+                    message.classList.add('show');
+                    createConfetti();
+                    playRevealSound();
+                    createSparkleEffects();
+                    startContinuousEffects();
+                }, 800);
+            });
+
+            // Music control
+            musicControl.addEventListener('click', function() {
+                if (musicPlaying) {
+                    backgroundMusic.pause();
+                    musicControl.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                } else {
+                    backgroundMusic.play().catch(e => {
+                        console.log("Audio play failed:", e);
+                    });
+                    musicControl.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }
+                musicPlaying = !musicPlaying;
+            });
+
+            // Auto play music with user interaction
+            document.body.addEventListener('click', function initMusic() {
+                if (!musicPlaying) {
+                    backgroundMusic.play().catch(e => {
+                        console.log("Audio play failed:", e);
+                    });
+                    musicPlaying = true;
+                    document.body.removeEventListener('click', initMusic);
+                }
+            }, {
+                once: true
+            });
+
+            // Play reveal sound
+            function playRevealSound() {
+                const revealSound = document.getElementById('revealSound');
+                revealSound.volume = 0.1;
+                revealSound.play().catch(e => console.log("Reveal sound error:", e));
+            }
+
+            // Create sparkle effects
+            function createSparkleEffects() {
+                for (let i = 0; i < 50; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + 'vw';
+                    sparkle.style.top = Math.random() * 100 + 'vh';
+                    sparkle.style.setProperty('--tx', (Math.random() * 100 - 50) + 'px');
+                    sparkle.style.setProperty('--ty', (Math.random() * 100 - 50) + 'px');
+                    sparkle.style.animationDelay = (Math.random() * 1) + 's';
+                    document.body.appendChild(sparkle);
+
+                    setTimeout(() => {
+                        sparkle.remove();
+                    }, 2000);
+                }
+            }
+
+            // Start continuous ribbon and paper effects
+            function startContinuousEffects() {
+                setInterval(() => {
+                    createRibbon();
+                    createPaperPiece();
+                }, 2000);
+            }
+
+            // Create ribbon effect
+            function createRibbon() {
+                const ribbon = document.createElement('div');
+                ribbon.className = 'ribbon';
+                ribbon.style.left = Math.random() * 100 + 'vw';
+                ribbon.style.top = Math.random() * 100 + 'vh';
+                ribbon.style.animationDelay = (Math.random() * 2) + 's';
+                ribbon.style.setProperty('--delay', (Math.random() * 5) + 's');
+                document.body.appendChild(ribbon);
+
+                setTimeout(() => {
+                    ribbon.remove();
+                }, 16000);
+            }
+
+            // Create paper piece effect
+            function createPaperPiece() {
+                const paper = document.createElement('div');
+                paper.className = 'paper-piece';
+                paper.style.left = Math.random() * 100 + 'vw';
+                paper.style.top = Math.random() * 100 + 'vh';
+                paper.style.animationDelay = (Math.random() * 3) + 's';
+                paper.style.setProperty('--delay', (Math.random() * 4) + 's');
+                document.body.appendChild(paper);
+
+                setTimeout(() => {
+                    paper.remove();
+                }, 15000);
+            }
+
+            // Create confetti effect
+            function createConfetti() {
+                const colors = ['#ff6b6b', '#ffa5a5', '#ffd166', '#06d6a0', '#118ab2', '#9b5de5', '#f15bb5', '#fee440'];
+
+                for (let i = 0; i < 150; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (5 + Math.random() * 10) + 'px';
+                    confetti.style.height = (5 + Math.random() * 10) + 'px';
+                    confetti.style.animation = `float ${(3 + Math.random() * 5)}s ease-out forwards`;
+                    confetti.style.boxShadow = '0 0 10px rgba(255, 255, 255, 0.5)';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 8000);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
